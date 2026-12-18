@@ -1,0 +1,7 @@
+# Only the public website goes to GitHub. Everything else stays on this laptop.
+/*
+!/.gitignore
+!/index.html
+!/brand/
+!/media/
+!/CNAME

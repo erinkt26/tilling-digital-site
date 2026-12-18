@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilling Digital · Your venue, your way</title>
+<meta name="description" content="Bookings, payments and websites for small UK venues, plus the custom bit nothing off the shelf does. Fixed quote before anything starts.">
+<link rel="icon" href="brand/logo-textured-green.svg?v=2026" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-open-sauce-sans/5.3.0/400.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-open-sauce-sans/5.3.0/700.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-open-sauce-sans/5.3.0/800.css">
+<style>
+/* Design B: the loyalty card.
+   Every venue hands one out. Here the five parts of a job are the five stamps,
+   collected in order; the back of the card carries the detail and the fine print. */
+:root{
+  --lime:#C8FF8B; --forest:#15400C; --card:#F1FFE0; --ink-2:#2B5A1E; --ink-3:#4a6b3c; --tint:#b6ef78;
+  --gut:clamp(18px,4vw,48px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--forest) var(--lime)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--lime);color:var(--forest);font-family:"Open Sauce Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:clip}
+::selection{background:var(--forest);color:var(--lime)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.02;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+
+.logo{--W:48px;display:block;flex:none;width:var(--W);aspect-ratio:var(--w)/var(--h);background:url(brand/logo-transparent.svg?v=2026) no-repeat;background-size:calc(var(--W)*1500/var(--w)) auto;background-position:calc(var(--W)*var(--x)/var(--w)*-1) calc(var(--W)*var(--y)/var(--w)*-1)}
+.logo.mark{--x:620;--y:418;--w:260;--h:260}
+.logo.word{--x:310;--y:705;--w:880;--h:155}
+.logo.lockup{--x:300;--y:400;--w:900;--h:600}
+
+.note{font-size:13px;font-weight:700;text-align:center;padding:8px 16px;background:var(--lime);color:var(--forest)}
+/* the top of the page is the counter: brand grain, with the card lying on it */
+.counter{background:var(--forest) url(brand/grain.jpg) fixed;color:var(--lime)}
+.hero.counter{padding-bottom:clamp(44px,6vw,80px)}
+/* top strip: what I do and how it works, before the card */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(12px,2.5vw,28px) 0 clamp(36px,5vw,56px)}
+.intro .what{margin:0;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em;line-height:1.15;font-weight:800;max-width:22ch;text-wrap:pretty}
+.intro .what span{display:block;margin-top:14px;font-size:1.05rem;line-height:1.45;letter-spacing:0;font-weight:400;color:#e4ffc6}
+.how h2{margin:0 0 14px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--lime)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps li{display:grid;gap:6px;align-content:start;font-size:15px;line-height:1.45;color:#e4ffc6}
+.steps b{display:block;color:var(--lime);font-size:16px}
+.steps i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:3px solid var(--lime);box-shadow:0 0 0 3px var(--forest),0 0 0 4.5px var(--lime);font-weight:800;color:var(--lime);margin-bottom:6px}
+@media (max-width:860px){.intro{grid-template-columns:1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.steps li{grid-template-columns:44px 1fr;column-gap:14px}.steps i{grid-row:span 2;margin:0}}
+.hero .card{color:var(--forest)}
+header.counter nav a{color:var(--lime)}
+header.counter .btn{background:var(--lime);color:var(--forest);border-color:var(--lime)}
+header{padding:18px 0}
+#about{padding-top:clamp(64px,8vw,104px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;text-decoration:none;border-radius:10px;overflow:hidden}
+.brand .mark{--W:48px}
+.brand .word{--W:176px;margin:0 10px 0 2px}
+.brand{background:transparent}
+header nav{display:flex;gap:26px;font-weight:700;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{text-decoration:underline}
+header .btn{white-space:nowrap}
+@media (max-width:420px){header .btn{padding:10px 14px;font-size:14px}.brand .mark{--W:36px}.brand .word{--W:118px;margin:0 4px 0 0}}
+@media (max-width:820px){header nav{display:none}.brand .word{--W:140px}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--forest);color:var(--lime);font:inherit;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--forest);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(21,64,12,.6)}
+.btn.line{background:transparent;color:var(--forest)}
+
+/* ---------- hero ---------- */
+@media (max-width:820px){.hero .intro{grid-template-columns:1fr}}
+
+/* the card: one object, seen once */
+.card{position:relative;margin:clamp(14px,2.5vw,30px) auto 0;max-width:1140px;background:var(--card);border-radius:22px;padding:clamp(20px,3.4vw,40px);transform:rotate(-1.2deg);box-shadow:0 2px 0 rgba(0,0,0,.25),0 40px 60px -30px rgba(0,0,0,.7)}
+.card::after{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(21,64,12,.35);border-radius:14px;pointer-events:none}
+.card-grid{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+.face{position:relative;background:var(--forest) url(brand/grain.jpg);color:var(--lime);border-radius:16px;padding:clamp(16px,2vw,24px) clamp(18px,2.2vw,26px) clamp(20px,2.4vw,28px);display:grid;gap:14px;align-content:start}
+.face .lockup{--W:240px;margin:-6px auto 0}
+.face h1{font-size:clamp(1.65rem,2.6vw,2.15rem);letter-spacing:-.025em;line-height:1.05}
+.face p{font-size:15px;color:#e4ffc4}
+.face .holder{color:var(--lime)}
+.face .holder input{color:var(--lime);border-bottom-color:var(--lime);width:100%;caret-color:var(--lime)}
+.face .holder input::placeholder{color:#a9d97a}
+.face .holder{display:grid;gap:4px;align-items:start;margin-top:4px}
+/* the call to action is a rubber stamp in the card's corner */
+.callstamp{position:absolute;top:clamp(-34px,-2.6vw,-22px);right:clamp(-14px,-1vw,-8px);width:clamp(118px,11vw,140px);aspect-ratio:1;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(14px,1.25vw,16px);line-height:1.15;text-decoration:none;transform:rotate(9deg);box-shadow:0 0 0 4px var(--card),0 0 0 6.5px var(--forest),0 14px 24px -12px rgba(0,0,0,.6);z-index:2;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.callstamp:hover{transform:rotate(2deg) scale(1.05)}
+.callstamp span{display:block;padding:0 14px}
+.callstamp small{display:block;font-size:12px;font-weight:700;margin-top:4px;color:#d9ffb0}
+@media (max-width:900px){.card-grid{grid-template-columns:1fr}}
+@media (max-width:400px){.face .lockup{--W:200px}}
+@media (max-width:600px){.callstamp{top:-26px;right:-6px;width:104px;font-size:13px}.callstamp small{display:none}}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.card-top .who{display:flex;gap:14px;align-items:center}
+.card-top .who .mark{--W:54px;border-radius:12px}
+.card-top h2{font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.01em}
+.card-top .who p{font-size:14px;color:var(--ink-3)}
+.holder{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.holder input{font:inherit;font-size:17px;font-weight:800;color:var(--forest);background:transparent;border:0;border-bottom:2px solid var(--forest);width:min(240px,52vw);padding:4px 2px;caret-color:var(--forest)}
+.holder input::placeholder{color:var(--ink-3);font-weight:400;opacity:1}
+.holder input:focus{outline:none;border-bottom-width:3px}
+
+.slots{list-style:none;margin:clamp(22px,3vw,34px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,24px)}
+.slot button{all:unset;box-sizing:border-box;display:grid;justify-items:center;gap:12px;width:100%;cursor:pointer;text-align:center;border-radius:14px;padding:8px 4px 10px}
+.slot button:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.ring{position:relative;width:min(100%,148px);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(21,64,12,.45);display:grid;place-items:center}
+.stamp{position:absolute;inset:6%;color:var(--forest);transform:rotate(var(--r,-8deg));filter:url(#ink);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.stamp svg{width:100%;height:100%;display:block}
+@media (hover:hover){.slot button:hover .stamp{transform:rotate(var(--r,-8deg)) scale(1.04)}}
+.slot .lbl{font-weight:800;font-size:clamp(14px,1.4vw,17px);line-height:1.2}
+.slot .pr{font-size:13px;color:var(--ink-3)}
+.slot button[aria-pressed="true"] .ring{border-style:solid;border-color:var(--forest);background:var(--tint)}
+.slot .lbl{padding-bottom:4px;border-bottom:3px solid transparent}
+.slot button[aria-pressed="true"] .lbl{border-bottom-color:var(--forest)}
+/* the authored moment: stamps land one after another */
+.stamp{animation:thump .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.35s + var(--i)*.22s)}
+@keyframes thump{0%{opacity:0;transform:rotate(var(--r)) scale(1.5)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+@media (max-width:700px){.slots{grid-template-columns:repeat(2,1fr);row-gap:18px}.slot .pr{display:none}.card{transform:none}.pills{gap:8px}.pills label{font-size:14px;padding:6px 12px 6px 10px}}
+
+.back{margin-top:clamp(18px,2.4vw,28px);background:#fff;border:2px solid var(--forest);border-radius:14px;padding:clamp(16px,2.2vw,24px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 36px;align-items:start}
+.back h3{font-size:1.3rem;margin-bottom:8px}
+.back .eyebrow{grid-column:1/-1;margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.about .eyebrow,.lblsec .eyebrow{margin:0 0 10px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--forest)}
+.back .eyebrow span{text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink-3)}
+.back .what{color:var(--ink-2)}
+.back dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.back dt{font-weight:800}
+.back dd{margin:0}
+.back .go{display:grid;gap:8px;justify-items:start}
+.back .go p{font-size:13px;color:var(--ink-3);max-width:24ch}
+@media (max-width:900px){.back{grid-template-columns:1fr}}
+
+/* the picker: tick what the venue runs, the card stamps itself */
+.pick{margin-top:4px}
+.pick h3{font-size:clamp(1.15rem,1.8vw,1.35rem)}
+.pick>p{font-size:15px;color:var(--ink-2);margin-top:2px}
+.howto{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.howto li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px;color:var(--ink-2);line-height:1.4}
+.howto i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:15px}
+.howto b{color:var(--forest)}
+.pick .skip{margin-top:12px;font-size:14px;color:var(--ink-3)}
+.pick .skip a{color:var(--forest);font-weight:800}
+@media (max-width:700px){.howto{grid-template-columns:1fr}}
+/* keep the steps clear of the round call badge; on phones the badge would cover the heading, and the header button does the same job */
+@media (min-width:701px){.pick{padding-right:clamp(60px,9vw,130px)}}
+
+.pills{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pills label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:2px solid var(--forest);font-weight:700;font-size:15px;cursor:pointer;background:#fff;transition:background .2s,color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.pills label:hover{transform:translateY(-1px);background:var(--tint)}}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills svg{width:18px;height:18px;flex:none}
+.pills .bx{fill:none;stroke:currentColor;stroke-width:2}
+.pills .mk{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.pills label:has(input:checked){background:var(--forest);color:var(--lime)}
+.pills label:has(input:checked) .mk{opacity:1}
+.pills label span{color:inherit;font-weight:inherit;font-size:inherit}
+.pills .short{display:none;white-space:nowrap}
+@media (max-width:600px){
+  .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pills label{min-height:44px;width:100%;justify-content:flex-start;padding:6px 6px 6px 8px;gap:5px;font-size:13.5px;border-radius:12px;line-height:1.15;transition:none}
+  .pills .full{display:none}.pills .short{display:inline}
+  .pills svg{display:none}
+  .pills label{justify-content:center;text-align:center;padding:6px 4px}
+  .face .lockup{display:none}
+  .face h1{font-size:1.5rem}
+}
+@media (max-width:360px){.pills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pills label:has(input:focus-visible){outline:3px solid var(--forest);outline-offset:3px}
+.slot.off .stamp{animation:none;opacity:0}
+.slot.off .ring{border-color:rgba(21,64,12,.25)}
+.slot.off .lbl,.slot.off .pr{opacity:.45}
+.card.restamp .stamp{animation-delay:calc(var(--o,0)*.12s)}
+
+.tally{margin-top:clamp(18px,2.4vw,28px);border-top:2px solid var(--forest);padding-top:clamp(16px,2.2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+.back dl[hidden]{display:none}
+.tally h3{font-size:1.4rem;margin-bottom:6px}
+.tally h3 .chip{vertical-align:4px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1.5px solid rgba(21,64,12,.15);font-size:16px}
+.lines li:last-child{border-bottom:0}
+.lines b{font-weight:800}
+.lines .for{color:var(--ink-2)}
+.lines .dots{flex:1;border-bottom:2px dotted rgba(21,64,12,.45);transform:translateY(-4px);min-width:16px}
+.lines .p{font-weight:800;white-space:nowrap;text-align:right}
+.lines .p small{display:block;font-weight:400;font-size:13px;color:var(--ink-3)}
+.lines .empty{color:var(--ink-3);border:0}
+.total{margin-top:10px;padding:12px 14px;background:var(--tint);border-radius:12px;font-size:16px}
+.total[hidden]{display:none}
+.total b{font-weight:800}
+.total small{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.addcare{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:400;font-size:15px;cursor:pointer}
+.addcare input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--forest)}
+.addcare b{font-weight:800}
+.tally .go{display:grid;gap:8px;justify-items:end;text-align:right}
+.tally .go p{font-size:13px;color:var(--ink-3);max-width:26ch}
+@media (max-width:760px){.tally{grid-template-columns:1fr}.tally .go{justify-items:start;text-align:left}.lines li{flex-wrap:wrap}.lines .dots{display:none}.lines .p{margin-left:auto}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(80px,10vw,128px) 0 0}
+.quote{margin:0;max-width:760px;position:relative;padding:clamp(28px,4vw,44px) clamp(22px,4vw,48px);border-radius:20px;color:var(--lime);background:var(--forest) url(brand/grain.jpg);background-size:340px}
+.quote::before{content:"\201C";display:block;height:.5em;margin-bottom:6px;font-size:clamp(4.5rem,9vw,6rem);font-weight:800;line-height:1;color:var(--lime)}
+.quote blockquote{margin:0}
+.quote blockquote p{font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.quote figcaption{margin-top:16px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.quote .ph-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+/* about: who I am, what I do, why a stamp card */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about h2{margin-bottom:18px}
+.about .copy p{font-size:clamp(1.05rem,1.3vw,1.18rem);max-width:60ch}
+.about .copy p+p{margin-top:16px}
+.why{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,34px);transform:rotate(1.2deg);box-shadow:0 26px 44px -30px rgba(21,64,12,.6)}
+.why h3{font-size:1.5rem;margin-bottom:12px}
+.why p{color:var(--ink-2)}
+.why p+p{margin-top:12px}
+.mini{display:flex;gap:10px;margin:18px 0 6px}
+.mini span{flex:1;max-width:58px;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(21,64,12,.4);display:grid;place-items:center}
+.mini span.on{border:3px solid var(--forest);background:var(--tint)}
+.mini svg{width:58%;height:58%;color:var(--forest);filter:url(#ink)}
+.mini-cap{font-size:13px;color:var(--ink-3)}
+@media (max-width:860px){.about{grid-template-columns:1fr}.why{transform:none}}
+.head{display:grid;gap:14px;max-width:740px;margin-bottom:clamp(28px,4vw,44px)}
+h2.big{font-size:clamp(2.1rem,4.8vw,3.5rem);letter-spacing:-.03em}
+.head p{font-size:1.1rem;max-width:58ch}
+
+/* proof: Little Brick Lane's own card */
+.lblsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.minicard{background:var(--forest) url(brand/grain.jpg);color:var(--lime);border-radius:20px;padding:clamp(20px,3vw,32px);transform:rotate(1.4deg);box-shadow:0 26px 40px -26px rgba(21,64,12,.8)}
+.minicard h3{font-size:1.2rem}
+.minicard .sub{font-size:14px;opacity:.85;margin-top:4px}
+.minicard ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.minicard li{display:grid;justify-items:center;gap:8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.2}
+.minicard .r{width:100%;max-width:84px;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(200,255,139,.5);display:grid;place-items:center;font-size:12px;font-weight:700;padding:8px;line-height:1.15;color:rgba(200,255,139,.8)}
+.minicard .r.on{border:0;background:var(--lime);color:var(--forest)}
+.minicard .r.on svg{width:62%;height:62%;filter:url(#ink)}
+.minicard .n small{display:none}
+@media (max-width:600px){
+  .minicard ol{grid-template-columns:1fr;gap:12px}
+  .minicard li{grid-template-columns:52px 1fr;justify-items:start;align-items:center;text-align:left;gap:14px;font-size:15px}
+  .minicard .r{width:52px;font-size:0;padding:0}
+  .minicard .n small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:2px}
+}
+.minicard .foot{margin-top:22px;padding-top:14px;border-top:1.5px dashed rgba(200,255,139,.45);font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.facts li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline}
+.facts b{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;min-width:3.2ch}
+.ph{font-size:14px;color:var(--ink-3);border-top:1.5px dashed rgba(21,64,12,.4);padding-top:14px;margin-top:8px}
+.built-h{margin:clamp(26px,3vw,36px) 0 12px;font-size:1.3rem}
+.built{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.built li{display:grid;gap:4px;background:#fff;border:2px solid var(--forest);border-radius:14px;padding:14px 16px}
+.built b{font-weight:800}
+.built span{color:var(--ink-2)}
+@media (max-width:860px){.lblsec{grid-template-columns:minmax(0,1fr)}.minicard{transform:none}}
+
+/* prices: a ruled sheet, a stamp beside each line */
+.sheet{background:var(--card);border-radius:22px;padding:clamp(8px,2vw,16px) clamp(18px,3vw,36px)}
+/* prices sit on their own pale band, apart from the case study above */
+#prices{background:var(--card);margin-top:clamp(80px,10vw,128px);padding:clamp(56px,7vw,96px) 0 clamp(56px,7vw,96px);border-top:3px solid var(--forest);border-bottom:3px solid var(--forest)}
+#prices .sheet{background:#fff;border:2px solid var(--forest)}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet caption{text-align:left}
+.sheet th,.sheet td{text-align:left;padding:16px 12px;border-bottom:1.5px solid rgba(21,64,12,.18);vertical-align:top}
+.sheet thead th{font-size:13px;font-weight:800;color:var(--ink-2);padding-top:18px}
+.sheet tbody tr:last-child td{border-bottom:0}
+.sheet td:first-child{font-weight:800;font-size:1.08rem;white-space:nowrap}
+.sheet td:first-child svg{width:26px;height:26px;vertical-align:-7px;margin-right:12px;filter:url(#ink)}
+.sheet .money{font-weight:800;white-space:nowrap;text-align:right}
+.sheet th.money{text-align:right}
+.sheet .d{color:var(--ink-2);font-size:15px}
+.sheet tr.care td{background:var(--card)}
+@media (max-width:760px){.sheet td.money:empty{display:none}}
+.sheet-note{margin-top:14px;font-size:15px;color:var(--ink-2);max-width:70ch}
+.ph-box{margin-top:22px;border:2px dashed rgba(21,64,12,.45);border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;color:var(--ink-3);font-size:15px;background:rgba(255,255,255,.35)}
+.ph-box b{display:block;color:var(--forest);font-size:16px;margin-bottom:4px}
+.facts .tbc b,.facts .tbc span{color:var(--ink-3)}
+.todo{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:6px;background:#fff3c4;color:#5a4300;vertical-align:2px}
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--card);border:2px solid var(--forest);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{padding:0 0 16px;color:var(--ink-2);max-width:68ch}
+.privacy{max-width:820px;font-size:15px;color:var(--ink-2)}
+.privacy h3{font-size:1.1rem;color:var(--forest);margin:18px 0 4px}
+.privacy ul{margin:4px 0 0;padding-left:20px}
+.formnote{font-size:13px;color:var(--ink-3)}
+.sent{display:grid;gap:8px}
+.sent[hidden]{display:none}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--forest);color:var(--lime);vertical-align:3px;margin-left:10px}
+.running{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin-top:32px;font-size:15px}
+.running .rh{grid-column:1/-1}
+.running .rh h3{font-size:1.3rem;margin:0 0 4px}
+.running .rh p{margin:0;max-width:62ch}
+.running b{display:block;font-size:1.05rem}
+.running .amt{display:block;font-weight:800;color:var(--ink-2);margin:2px 0 4px}
+@media (max-width:760px){
+  .sheet thead{display:none}.sheet tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1.5px solid rgba(21,64,12,.18)}
+  .sheet td{border:0;padding:3px 0}.sheet td:first-child{white-space:normal}.sheet .d{grid-column:1/-1}.sheet tbody tr:last-child{border:0}
+  .sheet td:first-child{grid-column:1/-1}
+  .sheet td.money{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;white-space:normal}
+  .sheet td[data-l]::before{content:attr(data-l);font-weight:400;font-size:14px;color:var(--ink-3)}
+  .running{grid-template-columns:1fr}
+}
+
+/* fine print, set large enough to actually read */
+.terms{columns:2;column-gap:56px;max-width:1000px}
+.terms div{break-inside:avoid;margin-bottom:26px}
+.terms h3{font-size:1.15rem;margin-bottom:6px}
+.terms h3::before{content:"*";margin-right:6px}
+.terms p{color:var(--ink-2)}
+@media (max-width:760px){.terms{columns:1}}
+
+.call{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.call .me{display:grid;gap:16px}
+.call .me .mark{--W:84px;border-radius:50%}
+.call .me ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.call .me li{display:flex;gap:10px;align-items:center}
+.call .me li svg{width:20px;height:20px;flex:none}
+.hours{padding:16px 18px;border:2px solid currentColor;border-radius:14px}
+.hours dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.hours dt{font-weight:800}
+.hours dd{margin:0}
+.hours .h{margin:0 0 6px;font-weight:800}
+@media (max-width:860px){.call{grid-template-columns:1fr}}
+
+form{background:var(--card);border-radius:22px;padding:clamp(22px,3.4vw,40px);display:grid;gap:20px;box-shadow:0 26px 44px -30px rgba(21,64,12,.6)}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:600px){form .two{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:800;font-size:15px}
+label span{font-weight:400;color:var(--ink-3);font-size:14px}
+.choice{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.choice legend{font-weight:800;font-size:15px;padding:0;margin-bottom:8px}
+.choice label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--forest);border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice label:has(input:checked){background:var(--forest);color:var(--lime)}
+.choice label:has(input:focus-visible){outline:3px solid var(--forest);outline-offset:3px}
+input,select,textarea{font:inherit;font-size:17px;color:var(--forest);background:#fff;border:2px solid rgba(21,64,12,.35);border-radius:10px;padding:10px 12px;min-height:48px;width:100%;caret-color:var(--forest)}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px var(--tint)}
+[aria-invalid="true"]{border-color:#9b2b10}
+.err{color:#9b2b10;font-weight:800;min-height:1em}
+.done{display:grid;gap:14px}
+.done[hidden]{display:none}
+.done pre{white-space:pre-wrap;font:inherit;font-size:15px;background:#fff;padding:16px;border-radius:10px;margin:0}
+.done .row{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{margin-top:clamp(90px,11vw,150px);background:var(--forest) url(brand/grain.jpg);color:var(--lime);padding:clamp(40px,6vw,72px) 0}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+footer .lockup{--W:clamp(220px,28vw,340px)}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:700;margin-bottom:14px}
+footer p{font-size:14px;opacity:.85}
+@media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.pv summary{cursor:pointer;font-weight:800;font-size:1.2rem;color:var(--forest);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pv[open] summary{margin-bottom:6px}
+.pv summary::-webkit-details-marker{display:none}
+.pv summary{list-style:none}
+.pv summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1}
+.pv[open] summary::after{content:"\2013"}
+.howto-short{font-size:15px;color:var(--ink-2);margin-top:4px;max-width:60ch}
+.back:not(.used){display:none}
+/* phones: keep one idea per screen, drop what repeats */
+@media (max-width:600px){
+  .note{font-size:11.5px;padding:6px 12px}
+  section{padding-top:64px}
+  .intro{gap:18px;padding-bottom:28px}
+  .intro .what{font-size:1.65rem}
+  .how h2{margin-bottom:10px}
+  .steps{gap:12px}
+  .steps li{grid-template-columns:32px 1fr;font-size:14px;line-height:1.4;gap:2px 12px}
+  .steps i{width:32px;height:32px;border-width:2px;box-shadow:none;font-size:14px}
+  .steps b{font-size:15px}
+  .face{gap:8px}
+  .card:not(.folded) .face p{display:none}
+  .pick>p:not(.skip):not(.howto-short),.howto{display:none}
+  .howto-short{display:block;font-size:15px;color:var(--ink-2);margin-top:6px}
+  .slots{margin-top:18px}
+  .ring{width:min(100%,104px)}
+  .slot button{gap:8px}
+  .back{margin-top:14px}
+  .addcare .more{display:none}
+  .back:not(.used){display:none}
+  .why{display:none}
+  .minicard{display:none}
+  .facts{gap:12px}
+  .call .me ul{display:none}
+  .head{margin-bottom:22px}
+}
+.opener{background:var(--lime);color:var(--forest);border-color:var(--lime);justify-self:start;margin-top:4px}
+.opener::after{content:"";width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.opener[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.face-txt{display:grid;gap:14px}
+/* folded: only the card's face shows, until they open it */
+.card.folded #cardbody,.card.folded .back,.card.folded .tally{display:none}
+.card.folded .card-grid{grid-template-columns:1fr}
+.card.folded .face{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px 36px}
+.card.folded .face-txt{max-width:60ch}
+@media (max-width:700px){.card.folded .face{grid-template-columns:1fr}.card.folded .face .lockup{display:none}}
+.demo{margin:26px auto 0;max-width:300px;display:grid;gap:10px}
+.demo video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:3px solid var(--forest);background:#fff8d8;display:block;box-shadow:0 26px 40px -26px rgba(21,64,12,.8)}
+.demo figcaption{font-size:14px;color:var(--ink-2);text-align:center}
+@media (max-width:600px){.demo{max-width:260px}}
+.hi{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px);margin-bottom:18px}
+.hi h2{margin:0}
+.me-photo{width:clamp(96px,11vw,140px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--forest);box-shadow:0 0 0 4px var(--lime),0 0 0 6px var(--forest);flex:none}
+/* phones and tablets: the page links fold into a menu button */
+header .wrap{position:relative}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;width:48px;height:48px;border-radius:50%;border:2px solid var(--lime);display:grid;place-items:center}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span,.menu summary span::before,.menu summary span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--lime);position:relative;transition:transform .2s,opacity .2s}
+.menu summary span::before,.menu summary span::after{content:"";position:absolute;left:0}
+.menu summary span::before{top:-6.5px}.menu summary span::after{top:6.5px}
+.menu[open] summary span{background:transparent}
+.menu[open] summary span::before{transform:translateY(6.5px) rotate(45deg)}
+.menu[open] summary span::after{transform:translateY(-6.5px) rotate(-45deg)}
+.menu nav{position:absolute;left:var(--gut);right:var(--gut);top:calc(100% + 6px);z-index:20;display:grid;gap:0;background:var(--card);border:2px solid var(--forest);border-radius:16px;padding:6px;box-shadow:0 20px 36px -18px rgba(0,0,0,.6)}
+header.counter .menu nav a{display:block;padding:14px 16px;border-radius:10px;font-weight:800;font-size:17px;color:var(--forest);text-decoration:none}
+.menu nav a+a{border-top:1.5px solid rgba(21,64,12,.15)}
+.menu nav a:hover{background:var(--tint)}
+@media (max-width:820px){.menu{display:block}header .wrap{gap:10px}}
+@media (max-width:420px){.menu summary{width:44px;height:44px}.brand .word{--W:104px}}
+/* the call sticker sits beside the headline, slapped on the counter */
+.lead{display:flow-root}
+.lead .what{max-width:none}
+.lead .callstamp{position:relative;top:auto;right:auto;float:right;shape-outside:circle(50%);shape-margin:14px;margin:4px 4px 10px 14px;width:clamp(112px,10vw,132px);background:var(--lime);color:var(--forest);box-shadow:0 0 0 4px var(--forest),0 0 0 6.5px var(--lime),0 16px 26px -12px rgba(0,0,0,.7)}
+.lead .callstamp small{color:var(--ink-2)}
+.lead .callstamp:hover{transform:rotate(2deg) scale(1.05)}
+@media (max-width:600px){.lead .callstamp{width:96px;font-size:13px;margin-top:2px}.lead .callstamp span{padding:0 8px}.lead .callstamp small{display:none}.lead .what{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- rubber-stamp ink: uneven coverage and a slightly chewed edge -->
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/>
+      <feComponentTransfer in="n" result="speck"><feFuncA type="discrete" tableValues="1 1 1 1 1 .55 1 1 1 1"/></feComponentTransfer>
+      <feComposite in="d" in2="speck" operator="in"/>
+    </filter>
+    <symbol id="i-cal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 19h34M16 6v8M32 6v8M15 27h5M23 27h5M31 27h3M15 33h5M23 33h5"/></g></symbol>
+    <symbol id="i-web" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38M10 13h1M15 13h1M12 24h14M12 30h9M31 24h6v9h-6z"/></g></symbol>
+    <symbol id="i-fit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c1.5 9 4 11.5 13 13-9 1.5-11.5 4-13 13-1.5-9-4-11.5-13-13 9-1.5 11.5-4 13-13z"/><path d="M37 30c.6 3.6 1.6 4.6 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.4 4.4-1.4 5-5z"/></g></symbol>
+    <symbol id="i-bars" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 41h34"/><rect x="10" y="25" width="6" height="12"/><rect x="21" y="15" width="6" height="22"/><rect x="32" y="8" width="6" height="29"/></g></symbol>
+    <symbol id="i-care" viewBox="0 0 48 48"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 11h32v20H22l-9 7v-7H8z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- a stamp: double ring, icon, word round the top -->
+    <symbol id="stamp" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+
+<header class="counter">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tilling Digital, home"><span class="logo mark" aria-hidden="true"></span><span class="logo word" aria-hidden="true"></span></a>
+    <nav aria-label="Main"><a href="#about">About me</a><a href="#lbl">Case study</a><a href="#prices">Prices</a></nav>
+    <details class="menu"><summary aria-label="Menu"><span></span></summary>
+      <nav aria-label="Main, on phones"><a href="#about">About me</a><a href="#lbl">Case study</a><a href="#prices">Prices</a><a href="#faq">Questions</a></nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero counter" style="padding-top:clamp(8px,2vw,20px)">
+  <div class="wrap">
+    <div class="intro">
+      <div class="lead"><a class="callstamp" href="#call" id="cta2"><span>Book a free 15&#8209;min call<small>no obligation</small></span></a><p class="what">Stop making do with systems that don't fit your venue.<span>We set up booking, payment and website systems for small venues across the UK, like play cafés, craft studios, escape rooms and gyms, then build the bits nothing off the shelf does.</span></p></div>
+      <div class="how">
+        <h2 id="howh">How it works</h2>
+      <ol class="steps" aria-labelledby="howh">
+        <li><i>1</i><b>A free 15-minute call</b>You tell us how your venue runs and what you still do by hand.</li>
+        <li><i>2</i><b>A fixed quote</b>You see the price before anything starts. Nothing happens until you say yes.</li>
+        <li><i>3</i><b>We build it, you run it</b>Everything is set up in your venue's name, with monthly care if you want it.</li>
+      </ol>
+      </div>
+    </div>
+    <div class="card" id="card">
+      <div class="card-grid">
+        <div class="face">
+          <span class="logo lockup" role="img" aria-label="Tilling Digital. Your venue, your way. Est. 2026."></span>
+          <div class="face-txt">
+          <h1>Our services, on a stamp card.</h1>
+          <p>Like a loyalty card, but for our services. Open it to see what each one covers and its starting price.</p>
+          <button type="button" class="btn opener" id="opener" aria-expanded="true" aria-controls="cardbody">Fold the card away</button>
+          </div>
+        </div>
+        <div id="cardbody">
+      <div class="pick">
+        <h3 id="pickh">Start thinking about what you need</h3>
+        <p class="howto-short">Tap the ones you might need to see what each covers and its starting price. Your total adds up at the bottom.</p>
+        <p class="skip">Rather just talk it through? <a href="#call">Skip this and book a free call</a>.</p>
+      </div>
+
+      <ol class="slots" aria-label="The four stamps. Tap to add or remove each one">
+        <li class="slot"><button type="button" data-k="0" aria-pressed="false"><span class="ring"><span class="stamp" style="--i:0;--r:-9deg"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp"/><svg x="32" y="32" width="56" height="56"><use href="#i-cal"/></svg></svg></span></span><span class="lbl">Bookings and payments</span><span class="pr">From £200</span></button></li>
+        <li class="slot"><button type="button" data-k="1" aria-pressed="false"><span class="ring"><span class="stamp" style="--i:1;--r:6deg"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp"/><svg x="32" y="32" width="56" height="56"><use href="#i-web"/></svg></svg></span></span><span class="lbl">A website around it</span><span class="pr">From £1,200</span></button></li>
+        <li class="slot"><button type="button" data-k="2" aria-pressed="false"><span class="ring"><span class="stamp" style="--i:2;--r:-4deg"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp"/><svg x="32" y="32" width="56" height="56"><use href="#i-fit"/></svg></svg></span></span><span class="lbl">Your custom bit</span><span class="pr">From £800</span></button></li>
+        <li class="slot"><button type="button" data-k="3" aria-pressed="false"><span class="ring"><span class="stamp" style="--i:3;--r:10deg"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp"/><svg x="32" y="32" width="56" height="56"><use href="#i-bars"/></svg></svg></span></span><span class="lbl">A dashboard</span><span class="pr">From £600</span></button></li>
+      </ol>
+        </div>
+      </div>
+
+      <div class="back" aria-live="polite">
+        <p class="eyebrow">About this stamp</p>
+        <div><h3 id="bk-t">Tap a stamp to start</h3><p class="what" id="bk-d">Each stamp is one part of the job. Tap one to read what it covers, who owns it and its starting price.</p></div>
+        <dl id="bk-dl" hidden><dt>Who owns it</dt><dd id="bk-o"></dd><dt>Starting price</dt><dd id="bk-p"></dd></dl>
+      </div>
+
+      <div class="tally">
+        <div>
+          <h3>Your card so far</h3>
+          <ul class="lines" id="lines" aria-live="polite"><li class="empty">Tap the stamps you'd want, above.</li></ul>
+          <label class="addcare"><input type="checkbox" id="care"><span><b>Add monthly care, £50 a month.</b> Someone to call if something breaks<span class="more">, plus small changes as you grow. One plan covers your whole venue. Optional, cancel any time</span>.</span></label>
+          <p class="total" id="total" aria-live="polite" hidden></p>
+        </div>
+        <div class="go"><a class="btn" href="#call" id="cta">Book a free 15&#8209;minute call</a><p>Fixed quote after the call. Nothing starts before you say yes.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="about">
+  <div class="wrap about">
+    <div class="copy">
+      <p class="eyebrow">Background</p>
+      <div class="hi"><img class="me-photo" src="media/erin.jpg" alt="Erin, who runs Tilling Digital" width="600" height="600"><h2 class="big">Hi, I'm Erin.</h2></div>
+      <p>My background is data transformation. I have a degree in data analytics, and I'm a self-taught software developer: I learned to build apps because the data problems I kept running into needed more than a report. I have always been the person who turns a messy spreadsheet into something that does the work by itself: an app that fixes the problem at the source, or a simple dashboard that shows you what's actually going on. Tilling Digital is how I bring that to small venues.</p>
+    </div>
+    <aside class="why" aria-labelledby="whyh">
+      <h3 id="whyh">Why a stamp card?</h3>
+      <p>Every venue hands out loyalty cards, so we've shown our four services as stamps. You only pick, and pay for, the ones you need.</p>
+      <div class="mini" aria-hidden="true"><span class="on"><svg viewBox="0 0 48 48"><use href="#i-cal"/></svg></span><span></span><span class="on"><svg viewBox="0 0 48 48"><use href="#i-fit"/></svg></span><span></span></div>
+      <p class="mini-cap">A venue that already has a website might only need two.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="lbl">
+  <div class="wrap lblsec">
+    <div>
+      <div class="head">
+        <p class="eyebrow">Case study · work we've already done</p>
+        <h2 class="big">Little Brick Lane</h2>
+        <p>A real project for a real venue. Little Brick Lane is a brick-building play café in Sleaford. They already had a website and booking system in place, so they didn't need those stamps. They needed a way to lend sets and take orders without a queue at the counter.</p>
+      </div>
+      <ul class="facts">
+        <li><b>18</b><span>seats, each with its own code, so staff know exactly where a set or an order is going.</span></li>
+        <li><b>87</b><span>sets on shelves A to H, borrowed by scanning a code at the seat. Customers need no app and no account.</span></li>
+        <li><b>1</b><span>staff app to hand sets out and see every set's status at a glance.</span></li>
+      </ul>
+      <h3 class="built-h">What we built, and who it helps</h3>
+      <ul class="built">
+        <li><b>For customers</b><span>Scan the code at your seat, pick a set and it comes to you. No app to download, no account, no queuing. Simple from start to finish.</span></li>
+        <li><b>For staff</b><span>An app for running the sets day to day: handing them out, and seeing which are in stock, which are out at a table and which are out of service. A chime sounds when a set is borrowed, so it goes straight to the right seat.</span></li>
+        <li><b>For the business</b><span>No queue at the counter. Customers get what they want faster, and staff can get on with running the café.</span></li>
+      </ul>
+    </div>
+    <div>
+    <div class="minicard" aria-label="Little Brick Lane's stamps">
+      <h3>Card holder: Little Brick Lane</h3>
+      <p class="sub">Play café, Sleaford · opened 8 December 2026</p>
+      <ol>
+        <li><span class="r on"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="n">Booking links<small aria-hidden="true">Set up by us</small></span></li>
+        <li><span class="r">Built by someone else</span><span class="n">Website<small aria-hidden="true">Built by someone else</small></span></li>
+        <li><span class="r on"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-fit"/></svg></span><span class="n">Scan-to-borrow app<small aria-hidden="true">Built by us</small></span></li>
+        <li><span class="r">Not on this card</span><span class="n">Dashboard<small aria-hidden="true">Not on this card</small></span></li>
+      </ol>
+      <p class="foot">Their platform was already in place; we set the booking links up across the site and socials, then built the parts their website couldn't do.</p>
+    </div>
+    <figure class="demo">
+      <video src="media/borrow-a-set-demo.mp4?v=2026" poster="media/borrow-a-set-poster.jpg?v=2026" muted loop playsinline autoplay preload="metadata" controls aria-label="Demo of the Little Brick Lane scan-to-borrow app"></video>
+      <figcaption>The app in action: a customer scans the code at their seat and borrows a set, staff hear a chime, and the seat turns green once it's handed over.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">What each stamp costs</h2>
+      <p>Starting prices until we've talked. You get a fixed quote before anything starts: half to begin, half when it's live.</p>
+    </div>
+    <div class="sheet">
+      <table>
+        <thead><tr><th scope="col">Stamp</th><th scope="col">What you get</th><th scope="col" class="money">Setup</th><th scope="col" class="money">Monthly</th></tr></thead>
+        <tbody>
+          <tr><td><svg aria-hidden="true"><use href="#i-cal"/></svg>Bookings and payments</td><td class="d">The right booking platform chosen, your services, calendars and payments set up, and booking links everywhere they need to be</td><td class="money" data-l="Setup">From £200</td><td class="money"></td></tr>
+          <tr><td><svg aria-hidden="true"><use href="#i-web"/></svg>A website around it</td><td class="d">Bookings and payments, plus a website on a builder you can edit, your domain, checked on phones, and training</td><td class="money" data-l="Setup">From £1,200</td><td class="money"></td></tr>
+          <tr><td><svg aria-hidden="true"><use href="#i-fit"/></svg>Your custom bit</td><td class="d">The part nothing off the shelf does: lending sets or kits, ordering to the seat, waitlists, loyalty, screens in your venue</td><td class="money" data-l="Setup">From £800</td><td class="money"></td></tr>
+          <tr><td><svg aria-hidden="true"><use href="#i-bars"/></svg>A dashboard</td><td class="d">Busiest slots, no-shows and money per session, kept up to date for you. Works on top of the booking system you already use. If your spreadsheets need tidying first, that's from £300 extra</td><td class="money" data-l="Setup">From £600</td><td class="money" data-l="Monthly">From £150</td></tr>
+          <tr class="care"><td><svg aria-hidden="true"><use href="#i-care"/></svg>Monthly care</td><td class="d">Optional, and not a stamp. Someone to call when something breaks, plus small changes as you grow. One plan covers everything we've set up for your venue. Cancel any time</td><td class="money"></td><td class="money" data-l="Monthly">£50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="running">
+      <div class="rh"><h3>Costs you pay to others, not us</h3><p>Most venues already pay some of these. They go straight to the company that provides each thing, and every quote we send lists them for your first year.</p></div>
+      <div><b>Booking platform or website builder</b><span class="amt">From about £9 a month</span>The monthly subscription for the system your bookings or website runs on. Taking bookings and payments often needs one of their higher plans.</div>
+      <div><b>Your web address</b><span class="amt">From about £10 a year</span>The domain name, for example yourvenue.co.uk, paid once a year.</div>
+      <div><b>Card payment fees</b><span class="amt">A small cut of each payment</span>Taken by the card payment company (like Stripe or Square) each time a customer pays online.</div>
+    </div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <div class="head"><h2 class="big">The small print, in big print</h2></div>
+    <div class="terms">
+      <div><h3>You own every account</h3><p>Platform, hosting, domain, design files. We keep admin access to support you, nothing more.</p></div>
+      <div><h3>Off the shelf first</h3><p>If an existing platform does it well, you get that. We only build custom where nothing fits.</p></div>
+      <div><h3>Help after we finish</h3><p>Every job ends with a written handover, so you can run things yourself. If you'd like someone to call when something breaks, add monthly care for £50 a month. It's optional, and you can cancel any time.</p></div>
+      <div><h3>We keep the code, you get a licence</h3><p>Every custom bit we build runs on software code we write: the instructions behind the screens your customers and staff tap. It works a bit like an app on your phone. You use it every day, but the code behind it belongs to whoever wrote it. Your custom bit is set up in your venue's name and licensed to you to use, and the code underneath stays with us.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><h2 class="big">Questions people ask</h2></div>
+    <div class="faq">
+      <details><summary>How long does a job take?</summary><p>From 2 weeks, depending on how complex the build is. You'll get a timeline with your fixed quote, before anything starts.</p></details>
+      <details><summary>Do I have to change my booking system?</summary><p>No. If the system you use already works, we keep it and build around it. We only suggest a new one if yours can't do what you need.</p></details>
+      <details><summary>Do you come to my venue, or is it all remote?</summary><p>Calls are by phone or video and most of the work is done remotely, so we can work with venues anywhere in the UK. If you're close enough, we can also come and see your venue in person.</p></details>
+      <details><summary>What happens if something breaks?</summary><p>With monthly care, you get in touch and we fix it. Without care, you have a written handover that shows how everything works.</p></details>
+      <details><summary>Do your prices include VAT?</summary><p>We're not VAT registered, so no VAT is added to our prices.</p></details>
+      <details><summary>Who owns what you build?</summary><p>Your accounts, domain and website are yours. Your custom bit is set up in your venue's name and licensed to you, and the code underneath stays with us. The small print above explains it in full.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="call">
+  <div class="wrap call">
+    <div class="me">
+      <h2 class="big">Book a free 15&#8209;minute call</h2>
+      <p>Tell us how your venue runs and what you still do by hand. We'll tell you honestly which stamps you need, if any.</p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-tick"/></svg>A free 15-minute call, no jargon</li>
+        <li><svg aria-hidden="true"><use href="#i-tick"/></svg>A fixed quote before anything starts</li>
+      </ul>
+      <div class="hours"><p class="h">Calls and replies</p><dl><dt>Mon to Fri</dt><dd>5pm to 9pm</dd><dt>Sat and Sun</dt><dd>10am to 4pm</dd></dl></div>
+      <p><a href="mailto:tillingdigital@outlook.com">tillingdigital@outlook.com</a></p>
+    </div>
+    <form id="f" novalidate>
+      <h3 style="font-size:1.5rem">Tell us how you run</h3>
+      <div class="two">
+        <label>Your name<input id="nm" name="name" autocomplete="name" required></label>
+        <label>Venue name<input id="vn" name="venue" placeholder="your venue's name" required></label>
+      </div>
+      <fieldset class="choice">
+        <legend>How would you like the call?</legend>
+        <label><input type="radio" name="how" value="Phone call" checked>Phone call</label>
+        <label><input type="radio" name="how" value="Video call">Video call</label>
+      </fieldset>
+      <label>Phone number <span id="phh">So we can ring you at the time you pick</span><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label>Email <span id="emh">Optional</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email"></label>
+      <label>What kind of venue?
+        <select id="vt" name="type"><option>Café or bar with games</option><option>Pottery or craft studio</option><option>Soft play or toy library</option><option>Escape room</option><option>Gym or studio</option><option>Something else</option></select>
+      </label>
+      <label>What do you still do by hand? <span>Bookings by WhatsApp, chasing no-shows, a paper list behind the counter…</span>
+        <textarea id="hd" name="hand"></textarea>
+      </label>
+      <label>Best time for a call
+        <select id="tm" name="time"><option>Weekday, 5pm to 7pm</option><option>Weekday, 7pm to 9pm</option><option>Saturday, 10am to 4pm</option><option>Sunday, 10am to 4pm</option></select>
+      </label>
+      <p class="err" id="er" role="alert"></p>
+      <input type="text" name="_honey" id="hny" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" id="sb" style="justify-self:start">Book my free call</button>
+      <p class="formnote">We only use these details to arrange your call. See our <a href="#privacy">privacy notice</a>.</p>
+      <div class="sent" id="sn" hidden role="status"><p><b>Thanks, we've got it.</b> We'll be in touch at the time you picked to book your call.</p></div>
+      <div class="done" id="dn" hidden>
+        <p><b>We couldn't send it from here.</b> Your message is below: open it in your email app, or copy it and send it to tillingdigital@outlook.com.</p>
+        <pre id="msg"></pre>
+        <div class="row"><a class="btn" id="ml" href="#">Open in email app</a><button class="btn line" type="button" id="cp">Copy message</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap privacy">
+    <details class="pv"><summary>Privacy notice</summary>
+    <h3>Who we are</h3>
+    <p>Tilling Digital is run by Erin Tilling as a sole trader. Contact: tillingdigital@outlook.com.</p>
+    <h3>What we collect, and why</h3>
+    <p>When you book a call, we collect your name, venue name, phone number and email (if you give them), your venue type, the best time to call, and anything you tell us about how you run. We use it only to arrange and hold your call and, if you ask, to send you a quote.</p>
+    <h3>Who sees it</h3>
+    <p>Us, and FormSubmit, the service that delivers the form to our inbox. We don't sell or share your details with anyone else.</p>
+    <h3>Why we can use it</h3>
+    <p>You've asked us to contact you, so we use your details on the basis of legitimate interests.</p>
+    <h3>How long we keep it</h3>
+    <p>If you don't go ahead, we delete your details within 6 months. If you become a customer, we keep what we need to run your project and our accounts.</p>
+    <h3>Your rights</h3>
+    <p>You can ask to see, correct or delete what we hold about you by emailing tillingdigital@outlook.com.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo lockup" role="img" aria-label="Tilling Digital. Your venue, your way. Est. 2026."></span>
+    <div>
+      <nav aria-label="Footer"><a href="#card">The stamps</a><a href="#lbl">Case study</a><a href="#prices">Prices</a><a href="#faq">Questions</a><a href="#privacy">Privacy</a><a href="#call">Book a free call</a></nav>
+      <p>tillingdigital@outlook.com · Calls and replies weekdays 5–9pm, weekends 10am–4pm · Bookings, websites and custom bits for small venues</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the demo video plays on its own, unless the visitor prefers less motion
+  const demo = document.querySelector('.demo video');
+  if (demo && reduce) { demo.removeAttribute('autoplay'); demo.pause(); }
+  // the back of the card follows the stamp you pick
+  const info = [
+    ['Bookings and payments', 'An existing platform takes bookings, deposits, class passes and memberships, and sends confirmations and reminders for you. Chosen to fit how you run, set up end to end.', 'You: the account is in your name', 'From £200 setup.'],
+    ['A website around it', 'A website on a builder you can edit yourself, with your domain, checked on phones, and the booking links everywhere they need to be. Includes bookings and payments.', 'You: your domain, your words', 'From £1,200 setup, including bookings and payments.'],
+    ['Your custom bit', 'The part of your venue nothing off the shelf handles: lending games or kits, ordering to the seat, a waitlist for full classes, a loyalty scheme, a screen by the door.', 'Hosted in your name, licensed to you', 'From £800 setup.'],
+    ['A dashboard', 'Busiest slots, no-shows and money per session in one place, kept up to date for you. Already have a booking system you like? The dashboard can sit on top of what you use now.', 'You: it is your data', 'From £600 setup, then from £150 a month. Tidying messy spreadsheets first is from £300 extra.'],
+  ];
+  const btns = [...document.querySelectorAll('.slot button')];
+  const lines = document.getElementById('lines');
+  // one line per stamp picked; a website already includes the booking setup
+  const price = [
+    ['Bookings and payments', 'the booking platform, set up', [200, 400], null],
+    ['A website around it', 'includes bookings and payments', [1200, 2500], null],
+    ['Your custom bit', 'the part nothing off the shelf does', [800, 2500], null],
+    ['A dashboard', 'busy times, no-shows, takings', [600, 800], [150, 300]],
+  ];
+  const gbp = n => '£' + n.toLocaleString('en-GB');
+  const rng = ([a]) => 'From ' + gbp(a);
+  const careBox = document.getElementById('care'), total = document.getElementById('total');
+  const picked = () => btns.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => +x.dataset.k);
+  const tally = () => {
+    const on = picked();
+    const out = on.filter(k => !(k === 0 && on.includes(1))).map(k => price[k]);
+    const rows = out.map(([t, w, p, m]) => `<li><span><b>${t}</b> <span class="for">· ${w}</span></span><span class="dots"></span><span class="p">${rng(p)}<small>${m ? 'from ' + gbp(m[0]) + '/mo' : ''}</small></span></li>`);
+    if (careBox.checked) rows.push('<li><span><b>Monthly care</b> <span class="for">· one plan for the whole venue</span></span><span class="dots"></span><span class="p">£50/mo</span></li>');
+    lines.innerHTML = rows.length ? rows.join('') : '<li class="empty">Tap the stamps you\'d want, above.</li>';
+    // a rough total, so nobody has to add it up themselves
+    const set = out.reduce((t, r) => [t[0] + r[2][0], t[1] + r[2][1]], [0, 0]);
+    const mo = out.reduce((t, r) => r[3] ? [t[0] + r[3][0], t[1] + r[3][1]] : t, [0, 0]);
+    if (careBox.checked) { mo[0] += 50; mo[1] += 50; }
+    const parts = [];
+    if (set[1]) parts.push(`<b>From ${gbp(set[0])}</b> to set up`);
+    if (mo[1]) parts.push(`${set[1] ? 'plus ' : ''}<b>${mo[0] === mo[1] ? gbp(mo[0]) : 'from ' + gbp(mo[0])} a month</b> to us`);
+    total.hidden = !parts.length;
+    total.innerHTML = parts.join(', ') + '.<small>Starting prices, before what you pay others like your booking platform. Your fixed quote comes after the call.</small>';
+  };
+  careBox.addEventListener('change', tally);
+  // the card starts folded; opening it shows the stamps, the stamp box and the total
+  const card = document.getElementById('card'), opener = document.getElementById('opener');
+  const setOpen = open => { card.classList.toggle('folded', !open); opener.setAttribute('aria-expanded', String(open)); opener.textContent = open ? 'Fold the card away' : 'Open the card'; };
+  setOpen(false);
+  opener.addEventListener('click', () => setOpen(card.classList.contains('folded')));
+  document.querySelectorAll('a[href="#card"]').forEach(a => a.addEventListener('click', () => setOpen(true)));
+  // the phone menu closes once a link is picked
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => a.closest('.menu').open = false));
+  // the privacy link opens the folded notice
+  document.querySelectorAll('a[href="#privacy"]').forEach(a => a.addEventListener('click', () => { document.querySelector('.pv').open = true; }));
+  btns.forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    const [t, d, o, p] = info[+b.dataset.k];
+    document.getElementById('bk-t').textContent = t;
+    document.getElementById('bk-d').textContent = d;
+    document.getElementById('bk-o').textContent = o;
+    document.getElementById('bk-p').textContent = p;
+    document.getElementById('bk-dl').hidden = false;
+    document.querySelector('.back').classList.add('used');
+    tally();
+  }));
+  // carry the picked stamps into the call form
+  ['cta', 'cta2'].forEach(id => document.getElementById(id).addEventListener('click', () => {
+    const names = picked().map(k => info[k][0]).concat(careBox.checked ? ['Monthly care'] : []);
+    const hd = document.getElementById('hd');
+    if (names.length && !hd.value) hd.value = 'Interested in: ' + names.join(', ') + '.\n';
+  }));
+
+
+  const f = document.getElementById('f'), er = document.getElementById('er');
+  const v = id => document.getElementById(id).value.trim();
+  const how = () => f.querySelector('input[name=how]:checked').value;
+  // phone calls need a number; video calls get a link by email
+  f.querySelectorAll('input[name=how]').forEach(r => r.addEventListener('change', () => {
+    const phone = how() === 'Phone call';
+    document.getElementById('phh').textContent = phone ? 'So we can ring you at the time you pick' : 'Optional';
+    document.getElementById('emh').textContent = phone ? 'Optional' : 'So we can send your link';
+  }));
+  // the form sends itself through FormSubmit; if that fails, fall back to the visitor's email app
+  const ENDPOINT = 'https://formsubmit.co/ajax/tillingdigital@outlook.com';
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const need = how() === 'Phone call' ? ['nm', 'vn', 'ph'] : ['nm', 'vn', 'em'];
+    const miss = need.filter(id => !v(id));
+    if (v('em') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em')) && !miss.includes('em')) miss.push('em');
+    ['nm', 'vn', 'ph', 'em'].forEach(id => document.getElementById(id).setAttribute('aria-invalid', String(miss.includes(id))));
+    if (miss.length) { er.textContent = miss.includes('nm') || miss.includes('vn') ? 'Add your name and your venue name so we know who to call.' : miss.includes('ph') ? 'Add a phone number so we can ring you, or pick a video call.' : v('em') ? 'Check your email address, so we can send your link.' : 'Add your email so we can send your video call link.'; document.getElementById(miss[0]).focus(); return; }
+    er.textContent = '';
+    const body = `Hi Erin,\n\nI'd like a free 15-minute call.\n\nName: ${v('nm')}\nVenue: ${v('vn')} (${v('vt')})\nCall by: ${how()}${v('ph') ? '\nPhone: ' + v('ph') : ''}${v('em') ? '\nEmail: ' + v('em') : ''}\nBest time: ${v('tm')}\n\nWhat I still do by hand:\n${v('hd') || '(not filled in)'}\n`;
+    document.getElementById('msg').textContent = body;
+    document.getElementById('ml').href = 'mailto:tillingdigital@outlook.com?subject=' + encodeURIComponent('Free call: ' + v('vn')) + '&body=' + encodeURIComponent(body);
+    if (v('hny')) return;
+    const sb = document.getElementById('sb'), sn = document.getElementById('sn');
+    sb.disabled = true; sb.textContent = 'Sending…';
+    try {
+      const r = await fetch(ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({_subject: 'Free call: ' + v('vn'), _template: 'table', Name: v('nm'), Venue: v('vn'), 'Venue type': v('vt'), 'Call by': how(), Phone: v('ph') || '(none)', Email: v('em') || '(none)', 'Best time': v('tm'), 'Done by hand': v('hd') || '(not filled in)'})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error('not sent');
+      sb.hidden = true; sn.hidden = false;
+      sn.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+      return;
+    } catch { sb.disabled = false; sb.textContent = 'Book my free call'; }
+    const dn = document.getElementById('dn'); dn.hidden = false;
+    dn.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+  });
+  document.getElementById('cp').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(document.getElementById('msg').textContent); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Copy failed: select the text above'; }
+  });
+}
+</script>
+</body>
+</html>
